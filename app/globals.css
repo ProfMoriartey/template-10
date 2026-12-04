@@ -1,18 +1,18 @@
-/* Look: quiet showroom. White wall, indigo velvet, sun yellow.
+/* Look: quiet showroom. White wall, Utah's espresso and bronze, a little sun.
    The theme is driven by the room's light: --d (0 daylight .. 1 dark room) is set from
    how far the curtains are drawn; --t flips text colours once the room is dark enough. */
 @property --t { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 :root {
   --d: 0; --t: 0; --open: 1;
-  --bg: color-mix(in oklab, #ffffff, #090c17 calc(var(--d) * 100%));
-  --bg2: color-mix(in oklab, #f2f3f7, #11152a calc(var(--d) * 100%));
-  --line: color-mix(in oklab, #e2e3ea, #262b45 calc(var(--d) * 100%));
-  --ink: color-mix(in oklab, #14161e, #ecebe6 calc(var(--t) * 100%));
-  --muted: color-mix(in oklab, #575e6e, #a4aabd calc(var(--t) * 100%));
-  --accent: color-mix(in oklab, #24337a, #b6c2ff calc(var(--t) * 100%));
+  --bg: color-mix(in oklab, #ffffff, #0e0c0a calc(var(--d) * 100%));
+  --bg2: color-mix(in oklab, #f4f2ef, #17140f calc(var(--d) * 100%));
+  --line: color-mix(in oklab, #e6e2dc, #2b261f calc(var(--d) * 100%));
+  --ink: color-mix(in oklab, #17140f, #efe9e1 calc(var(--t) * 100%));
+  --muted: color-mix(in oklab, #5f574d, #b3aa9e calc(var(--t) * 100%));
+  --accent: color-mix(in oklab, #5a3f27, #e2c39b calc(var(--t) * 100%));
   --sun: #ffc23d;
-  --velvet: #24337a;
+  --velvet: #4a3826;
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "Inter Variable", Inter, system-ui, sans-serif;
   color-scheme: light;
@@ -44,7 +44,7 @@ a { color: inherit; }
 .intro { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
 .intro .vh {
   position: absolute; top: 0; bottom: 0; width: 50.5%; pointer-events: auto;
-  background: repeating-linear-gradient(90deg, #1b275f 0, #2e3f93 3.2vw, #1b275f 6.4vw);
+  background: repeating-linear-gradient(90deg, #17130f 0, #3a3029 3.2vw, #17130f 6.4vw);
   transition: transform 1.6s cubic-bezier(0.7, 0, 0.2, 1);
 }
 .intro .l { left: 0; }
@@ -87,29 +87,42 @@ a { color: inherit; }
 /* ---------- collection ---------- */
 .head { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; align-items: end; margin-bottom: 36px; }
 .head p { max-width: 48ch; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; }
 .card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
-.sw {
-  height: 200px;
-  background:
-    linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.2) 45%, transparent 62%),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0, transparent 26px, rgba(0, 0, 0, 0.16) 52px),
-    var(--c);
-}
-.sw.sheer {
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0, transparent 26px, rgba(0, 0, 0, 0.06) 52px),
-    linear-gradient(rgba(244, 244, 240, 0.62), rgba(244, 244, 240, 0.62)),
-    linear-gradient(160deg, #9cc4f0, #ffe7a8);
-}
+.card .loupe { border-radius: 0; }
 .card .tx { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card .spec { font-size: 14px; color: var(--muted); }
 .card button {
   margin-top: auto; align-self: flex-start; min-height: 44px; background: none; border: 0; padding: 8px 0;
   color: var(--accent); font: 600 15px var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 4px;
 }
+
+/* ---------- utah up close ---------- */
+.closeup { background: #0f0d0b; color: #efe9e1; --muted: #b3aa9e; --line: #2d2822; --ink: #efe9e1; --bg: #0f0d0b; }
+.closeup .wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; }
+.cu-stage { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #0f0d0b; touch-action: pan-y; cursor: crosshair; }
+.cu-stage > div, .cu-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cu-hint { position: absolute; left: 16px; bottom: 12px; margin: 0; font-size: 13px; color: rgba(239, 233, 225, 0.75); pointer-events: none; text-shadow: 0 1px 8px #000; }
+.cu-side { display: flex; flex-direction: column; gap: 20px; }
+.cu-side h2 { font-size: clamp(56px, 7vw, 88px); }
+.cu-now { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 16px; }
+.cu-now b { font: 400 30px/1.1 var(--serif); }
+.cu-now span { color: var(--muted); }
+.cu-side figure { margin: 0; display: grid; gap: 8px; }
+.cu-side figcaption { font-size: 13px; color: var(--muted); }
+
+.picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.picker button { display: grid; justify-items: center; gap: 6px; padding: 6px 2px; min-height: 44px; border: 0; background: none; color: inherit; font: 500 13px var(--sans); cursor: pointer; }
+.picker i { width: 100%; max-width: 64px; aspect-ratio: 1; border-radius: 50%; background-size: 220%; background-position: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 6px 14px -6px rgba(0, 0, 0, 0.6); transition: transform 0.25s; }
+.picker button:hover i { transform: scale(1.06); }
+.picker button[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.picker.compact { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.picker.compact span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.picker.compact button { position: relative; padding: 2px; }
+
+.loupe { position: relative; overflow: hidden; border-radius: 6px; cursor: zoom-in; touch-action: pan-y; }
+.loupe img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; user-select: none; }
+.lens { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none; background-repeat: no-repeat; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 12px 30px rgba(0, 0, 0, 0.45); }
 
 /* ---------- window room ---------- */
 .room { background: var(--bg2); }
@@ -119,13 +132,6 @@ a { color: inherit; }
 .ctl label { font-weight: 500; font-size: 15px; display: flex; justify-content: space-between; gap: 12px; }
 .ctl output { color: var(--muted); font-weight: 400; white-space: nowrap; }
 input[type="range"] { width: 100%; height: 44px; accent-color: var(--velvet); margin: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 500 14px var(--sans); cursor: pointer;
-}
-.chip i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
-.chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .row .btn { min-height: 44px; padding: 0 18px; }
 
@@ -133,7 +139,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--velvet); ma
 .win {
   position: absolute; inset: 9% 17% 12%; border-radius: 4px; overflow: hidden;
   box-shadow:
-    0 0 0 14px color-mix(in oklab, #f4f4f2, #1b1f33 calc(var(--d) * 100%)),
+    0 0 0 14px color-mix(in oklab, #f4f4f2, #231f19 calc(var(--d) * 100%)),
     0 0 0 15px var(--line),
     0 30px 120px 30px rgba(255, 214, 140, calc(var(--open) * 0.55)),
     0 24px 50px -10px rgba(0, 0, 0, 0.35);
@@ -147,11 +153,11 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--velvet); ma
     linear-gradient(90deg, transparent calc(50% - 5px), #f4f4f2 calc(50% - 5px) calc(50% + 5px), transparent calc(50% + 5px)),
     linear-gradient(0deg, transparent calc(42% - 5px), #f4f4f2 calc(42% - 5px) calc(42% + 5px), transparent calc(42% + 5px));
 }
-.sill { position: absolute; left: 13%; right: 13%; bottom: calc(12% - 22px); height: 18px; border-radius: 3px; background: color-mix(in oklab, #ececea, #1d2136 calc(var(--d) * 100%)); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.35); }
+.sill { position: absolute; left: 13%; right: 13%; bottom: calc(12% - 22px); height: 18px; border-radius: 3px; background: color-mix(in oklab, #ececea, #26211b calc(var(--d) * 100%)); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.35); }
 .spill { position: absolute; left: 5%; right: 5%; bottom: -6%; height: 22%; background: radial-gradient(50% 60% at 50% 0, rgba(255, 214, 140, calc(var(--open) * 0.45)), transparent); pointer-events: none; }
 .stage .gl { position: absolute; inset: 0; cursor: grab; }
 .stage .gl:active { cursor: grabbing; }
-.cssc { position: absolute; top: 6%; bottom: 6%; width: calc(8% + (1 - var(--open)) * 42%); background: repeating-linear-gradient(90deg, #1b275f 0, #2e3f93 14px, #1b275f 28px); display: none; }
+.cssc { position: absolute; top: 6%; bottom: 6%; width: calc(8% + (1 - var(--open)) * 42%); background: repeating-linear-gradient(90deg, #17130f 0, #3a3029 14px, #17130f 28px); display: none; }
 .cssc.l { left: 0; }
 .cssc.r { right: 0; }
 .no3d .cssc { display: block; }
@@ -176,7 +182,7 @@ input, textarea { font: 16px var(--sans); padding: 12px 14px; border-radius: 10p
 footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: var(--muted); }
 
 @media (max-width: 900px) {
-  .hero .top, #window .wrap, .visit .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero .top, #window .wrap, .visit .wrap, .closeup .wrap { grid-template-columns: minmax(0, 1fr); }
   #window .stage { order: -1; max-width: 520px; }
 }
 @media (max-width: 600px) {
@@ -185,6 +191,9 @@ footer { padding: 28px max(5vw, 16px); border-top: 1px solid var(--line); displa
   .nav nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 18px; }
   .nav nav a { flex: none; }
   .win { inset: 9% 14% 12%; }
+  .cu-stage { aspect-ratio: 1; }
+  .picker.compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lens { width: 120px; height: 120px; margin: -60px 0 0 -60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none; }

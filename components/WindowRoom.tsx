@@ -2,16 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
-import { FABRICS } from "@/lib/fabrics";
 import { applyLight } from "@/lib/light";
 import { hasWebGL } from "@/lib/webgl";
+import { ColourwayPicker } from "./ColourwayPicker";
 import { useFabric } from "./FabricContext";
 import type { WindowControl } from "./three/WindowScene";
 
 const WindowScene = dynamic(() => import("./three/WindowScene"), { ssr: false });
 
 export function WindowRoom() {
-  const { fabric, setFabric } = useFabric();
+  const { fabric } = useFabric();
   const [gl, setGl] = useState<boolean | null>(null);
   const [active, setActive] = useState(false);
   const [slider, setSlider] = useState(0);
@@ -81,7 +81,7 @@ export function WindowRoom() {
         <div className="copy">
           <h2>Draw the curtains. Watch the room change.</h2>
           <p className="muted">
-            Drag either curtain across the window, or use the slider. Heavier cloth shuts out more daylight, and this page dims with it. A sheer only softens the light.
+            Drag either curtain across the window, or use the slider. As the cloth shuts out the daylight, this page dims with it. The dark colourways black the room out; Ivory and Sand let a soft glow through.
           </p>
           <div className="ctl">
             <label htmlFor="curtain-slider">
@@ -92,14 +92,7 @@ export function WindowRoom() {
               <button type="button" className="btn ghost" onClick={() => setTarget(0)}>Open</button>
               <button type="button" className="btn" onClick={() => setTarget(1)}>Close</button>
             </div>
-            <div className="chips" role="group" aria-label="Fabric at the window">
-              {FABRICS.map((f) => (
-                <button key={f.id} type="button" className="chip" aria-pressed={f.id === fabric.id} style={{ "--c": f.color } as React.CSSProperties} onClick={() => setFabric(f)}>
-                  <i />
-                  {f.name}
-                </button>
-              ))}
-            </div>
+            <ColourwayPicker label="Colourway at the window" compact />
           </div>
         </div>
 

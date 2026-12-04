@@ -1,14 +1,14 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { FABRICS, type Fabric } from "@/lib/fabrics";
+import { fabricById, type Fabric } from "@/lib/fabrics";
 
 type Ctx = { fabric: Fabric; setFabric: (f: Fabric) => void };
 const FabricCtx = createContext<Ctx | null>(null);
 
 /** The fabric currently hanging at the window, shared by the collection and the window section. */
 export function FabricProvider({ children }: { children: ReactNode }) {
-  const [fabric, setFabric] = useState<Fabric>(FABRICS[0]);
+  const [fabric, setFabric] = useState<Fabric>(() => fabricById("ivory"));
   return <FabricCtx.Provider value={{ fabric, setFabric }}>{children}</FabricCtx.Provider>;
 }
 

@@ -1,0 +1,42 @@
+{
+  "ivory": {
+    "color": "#948d83",
+    "lightness": 0.556,
+    "metal": 0.0
+  },
+  "copper": {
+    "color": "#29231e",
+    "lightness": 0.142,
+    "metal": 0.08860000222921371
+  },
+  "sand": {
+    "color": "#aea99f",
+    "lightness": 0.663,
+    "metal": 0.0
+  },
+  "graphite": {
+    "color": "#44423d",
+    "lightness": 0.259,
+    "metal": 0.05640000104904175
+  },
+  "bark": {
+    "color": "#4c4135",
+    "lightness": 0.26,
+    "metal": 0.0
+  },
+  "onyx": {
+    "color": "#2d2b27",
+    "lightness": 0.17,
+    "metal": 0.01850000023841858
+  },
+  "pewter": {
+    "color": "#4a463c",
+    "lightness": 0.274,
+    "metal": 0.05350000038743019
+  },
+  "bronze": {
+    "color": "#23201c",
+    "lightness": 0.127,
+    "metal": 0.0430000014603138
+  }
+}

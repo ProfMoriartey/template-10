@@ -3,14 +3,17 @@
 import { useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { FABRICS } from "@/lib/fabrics";
+import { INTRO_FABRIC } from "@/lib/fabrics";
 import { easeInOutCubic } from "@/lib/curtain";
 import { CurtainPair, type CurtainDrive } from "./CurtainPair";
+import { Studio } from "./Studio";
 
 const DURATION = 2.6;
 
-function Rig({ startAt, onOpened }: { startAt: { current: number | null }; onOpened: () => void }) {
-  const drive = useRef<CurtainDrive>({ open: 0, wind: 0.35, hover: { x: 0, y: 0, strength: 0 } });
+type RigProps = { startAt: { current: number | null }; onOpened: () => void; onTextured: () => void };
+
+function Rig({ startAt, onOpened, onTextured }: RigProps) {
+  const drive = useRef<CurtainDrive>({ open: 0, wind: 0.35, hover: { x: 0, y: 0, strength: 0 }, glow: 0 });
   const hoverTarget = useRef(0);
   const done = useRef(false);
   const viewport = useThree((s) => s.viewport);
@@ -38,12 +41,12 @@ function Rig({ startAt, onOpened }: { startAt: { current: number | null }; onOpe
     }
   });
 
-  return <CurtainPair kind="intro" fabric={FABRICS[0]} drive={drive} />;
+  return <CurtainPair kind="intro" fabric={INTRO_FABRIC} drive={drive} onTextured={onTextured} />;
 }
 
 type Props = { opening: boolean; onReady: () => void; onOpened: () => void };
 
-/** Full-screen closed curtains that draw open once `opening` turns true. */
+/** Full-screen closed curtains that draw open once `opening` turns true. `onReady` fires once the cloth is textured. */
 export default function IntroScene({ opening, onReady, onOpened }: Props) {
   const startAt = useRef<number | null>(null);
   const clock = useRef<THREE.Clock | null>(null);
@@ -58,16 +61,15 @@ export default function IntroScene({ opening, onReady, onOpened }: Props) {
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true }}
       onCreated={(s) => {
-        s.gl.toneMapping = THREE.ACESFilmicToneMapping;
-        s.gl.toneMappingExposure = 1.1;
         clock.current = s.clock;
-        requestAnimationFrame(onReady);
       }}
     >
-      <hemisphereLight args={[0xdfe6ff, 0x150f1c, 1.1]} />
-      <directionalLight color={0xfff0d8} intensity={2.6} position={[-3, 5, 6]} />
-      <directionalLight color={0x9fb0ff} intensity={0.8} position={[5, -2, 4]} />
-      <Rig startAt={startAt} onOpened={onOpened} />
+      <Studio intensity={0.55} />
+      <hemisphereLight args={[0xfff4e6, 0x1a120c, 0.6]} />
+      {/* A warm stage light from high left, a cool rim from the right. */}
+      <directionalLight color={0xffe6c8} intensity={3.2} position={[-3, 5, 6]} />
+      <directionalLight color={0xc8d4ff} intensity={0.7} position={[5, -2, 4]} />
+      <Rig startAt={startAt} onOpened={onOpened} onTextured={() => requestAnimationFrame(() => requestAnimationFrame(onReady))} />
     </Canvas>
   );
 }

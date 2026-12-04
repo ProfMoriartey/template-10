@@ -1,25 +1,59 @@
+import utah from "./generated/utah.json";
+
+export type Metal = "warm" | "silver" | null;
+
 export type Fabric = {
   id: string;
+  collection: string;
+  /** Colourway name. */
   name: string;
-  /** Base colour of the cloth. */
+  /** Average colour of the cloth, from the texture pipeline. Used before textures load and in the UI. */
   color: string;
-  /** Colour of the velvet-like sheen at glancing angles. */
-  sheen: string;
-  roughness: number;
-  /** 1 = opaque; below 1 the cloth is see-through (sheers). */
-  opacity: number;
+  /** 0..1 perceived lightness of the cloth. */
+  lightness: number;
+  metal: Metal;
   /** How much daylight the cloth shuts out when fully drawn, 0..1. Drives how dark the site gets. */
   block: number;
-  spec: string;
+  note: string;
+  textures: { albedo: string; normal: string; orm: string; swatch: string };
+  photo: string;
+  thumb: string;
 };
 
-// Sample range. Replace with the real collection (and add photo textures per fabric).
-export const FABRICS: Fabric[] = [
-  { id: "indigo", name: "Indigo velvet", color: "#24337a", sheen: "#9fb0ff", roughness: 0.8, opacity: 1, block: 1, spec: "Cotton velvet, 520 g/m², blackout lined" },
-  { id: "garnet", name: "Garnet velvet", color: "#6b1a2c", sheen: "#ff9aa8", roughness: 0.8, opacity: 1, block: 0.95, spec: "Cotton velvet, 520 g/m², interlined" },
-  { id: "ochre", name: "Ochre linen", color: "#c58b2a", sheen: "#ffe2a0", roughness: 0.95, opacity: 1, block: 0.7, spec: "Washed linen, 310 g/m², cotton lined" },
-  { id: "slate", name: "Slate wool", color: "#4b5466", sheen: "#c9d2e6", roughness: 0.9, opacity: 1, block: 0.9, spec: "Wool twill, 400 g/m², thermal lined" },
-  { id: "voile", name: "Sheer voile", color: "#f1f0ea", sheen: "#ffffff", roughness: 0.6, opacity: 0.55, block: 0.3, spec: "Polyester voile, 90 g/m², unlined" },
+type Meta = { color: string; lightness: number; metal: number };
+const meta = utah as Record<string, Meta>;
+
+// Utah colourways. Ids match public/fabrics/utah/<id>/ (see scripts/make_fabric_textures.py).
+// Colourway names are working names taken from the colours; replace with the official ones.
+const UTAH: { id: string; name: string; metal: Metal; block: number; note: string }[] = [
+  { id: "ivory", name: "Ivory", metal: null, block: 0.72, note: "Chalk-white floats over a taupe ground." },
+  { id: "sand", name: "Sand", metal: null, block: 0.68, note: "The softest of the range: warm greige with a pale fleck." },
+  { id: "bark", name: "Bark", metal: null, block: 0.93, note: "Cream floats on espresso, the most graphic contrast." },
+  { id: "pewter", name: "Pewter", metal: "silver", block: 0.9, note: "Grey-taupe with a cool metallic lustre on the folds." },
+  { id: "graphite", name: "Graphite", metal: "silver", block: 0.94, note: "Charcoal with a silver thread that catches the light." },
+  { id: "copper", name: "Copper", metal: "warm", block: 0.97, note: "Near-black, flecked with copper thread." },
+  { id: "bronze", name: "Bronze", metal: "warm", block: 0.98, note: "Black ground with a bronze glint, quiet until the light moves." },
+  { id: "onyx", name: "Onyx", metal: "warm", block: 0.98, note: "Deepest black, scattered with pale gold." },
 ];
 
+const dir = (id: string) => `/fabrics/utah/${id}`;
+
+export const FABRICS: Fabric[] = UTAH.map((f) => ({
+  ...f,
+  collection: "Utah",
+  color: meta[f.id].color,
+  lightness: meta[f.id].lightness,
+  textures: {
+    albedo: `${dir(f.id)}/albedo.webp`,
+    normal: `${dir(f.id)}/normal.webp`,
+    orm: `${dir(f.id)}/orm.webp`,
+    swatch: `${dir(f.id)}/swatch.webp`,
+  },
+  photo: `${dir(f.id)}/photo.webp`,
+  thumb: `${dir(f.id)}/thumb.webp`,
+}));
+
 export const fabricById = (id: string) => FABRICS.find((f) => f.id === id) ?? FABRICS[0];
+
+/** Colourway the intro curtain is made of. */
+export const INTRO_FABRIC = fabricById("copper");
